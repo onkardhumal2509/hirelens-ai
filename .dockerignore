@@ -1,0 +1,5 @@
+.git/
+.idea/
+target/
+frontend-src/node_modules/
+frontend-src/dist/
