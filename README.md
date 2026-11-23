@@ -25,7 +25,7 @@ HireLens AI is a Spring Boot and React application for reviewing resumes. A sign
    .\mvnw.cmd spring-boot:run
    ```
 
-   The defaults are `jdbc:postgresql://localhost:5432/hirelens`, database username `postgres`, and Gemini model `gemini-2.5-flash`. Override them with `DB_URL`, `DB_USERNAME`, and `GEMINI_MODEL` if needed. Set `JWT_SECRET` to a secure secret of at least 32 characters outside local development; the configured default is for development only. `JWT_EXPIRATION_MS` controls token lifetime and defaults to 24 hours.
+   The defaults are `jdbc:postgresql://localhost:5432/hirelens`, database username `postgres`, and Gemini model `gemini-3.5-flash-lite`. Override them with `DB_URL`, `DB_USERNAME`, and `GEMINI_MODEL` if needed. Set `JWT_SECRET` to a secure secret of at least 32 characters outside local development; the configured default is for development only. `JWT_EXPIRATION_MS` controls token lifetime and defaults to 24 hours.
 
 3. Build the React frontend and start the backend:
 

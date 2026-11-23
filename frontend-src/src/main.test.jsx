@@ -117,6 +117,7 @@ describe("authentication flows", () => {
 
         expect(screen.getByRole("heading", {name: "Sign in to continue"})).toBeTruthy();
         expect(screen.getByRole("button", {name: "Sign in"})).toBeTruthy();
+        expect(screen.getByText("Created by Onkar Dhumal")).toBeTruthy();
         expect(document.querySelector(".brand img")?.getAttribute("src")).toBe("/hirelens-mark.svg");
         expect(screen.queryByText("Let’s look at your resume.")).toBeNull();
         expect(screen.queryByLabelText("Choose a PDF resume")).toBeNull();

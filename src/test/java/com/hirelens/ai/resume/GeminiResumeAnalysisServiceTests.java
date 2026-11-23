@@ -20,7 +20,7 @@ class GeminiResumeAnalysisServiceTests {
     @Test
     void reportsMissingGeminiConfigurationWithoutCallingTheNetwork() {
         GeminiResumeAnalysisService service = new GeminiResumeAnalysisService(
-                RestClient.builder(), new ObjectMapper(), "", "gemini-2.5-flash");
+                RestClient.builder(), new ObjectMapper(), "", "gemini-3.5-flash-lite");
 
         ResumeAnalysisException exception = assertThrows(ResumeAnalysisException.class,
                 () -> service.analyze("resume text", ""));
@@ -32,7 +32,7 @@ class GeminiResumeAnalysisServiceTests {
     void parsesStructuredGeminiAnalysisResponse() {
         RestClient.Builder builder = RestClient.builder();
         MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
-        server.expect(requestTo("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"))
+        server.expect(requestTo("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"))
                 .andExpect(header("x-goog-api-key", "test-key"))
                 .andExpect(org.springframework.test.web.client.match.MockRestRequestMatchers.content()
                         .string(org.hamcrest.Matchers.containsString("resume text")))
@@ -40,7 +40,7 @@ class GeminiResumeAnalysisServiceTests {
                         {"candidates":[{"content":{"parts":[{"text":"{\\"overallScore\\":87,\\"summary\\":\\"Clear impact\\",\\"roleFit\\":\\"Strong fit\\",\\"skills\\":[\\"Java\\"],\\"strengths\\":[\\"Ownership\\"],\\"improvementSuggestions\\":[\\"Add metrics\\"],\\"matchedSkills\\":[\\"Java\\"],\\"missingSkills\\":[\\"SQL\\"]}"}]}}]}
                         """, MediaType.APPLICATION_JSON));
         GeminiResumeAnalysisService service = new GeminiResumeAnalysisService(
-                builder, new ObjectMapper(), "test-key", "gemini-2.5-flash");
+                builder, new ObjectMapper(), "test-key", "gemini-3.5-flash-lite");
 
         ResumeAnalysisResponse result = service.analyze("resume text", "");
 
@@ -56,12 +56,12 @@ class GeminiResumeAnalysisServiceTests {
     void rejectsMalformedGeminiAnalysisResponse() {
         RestClient.Builder builder = RestClient.builder();
         MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
-        server.expect(requestTo("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"))
+        server.expect(requestTo("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"))
                 .andRespond(withSuccess("""
                         {"candidates":[{"content":{"parts":[{"text":"{\\"overallScore\\":140,\\"summary\\":\\"Too high\\",\\"roleFit\\":\\"Unknown\\",\\"skills\\":[],\\"strengths\\":[],\\"improvementSuggestions\\":[],\\"matchedSkills\\":[],\\"missingSkills\\":[]}"}]}}]}
                         """, MediaType.APPLICATION_JSON));
         GeminiResumeAnalysisService service = new GeminiResumeAnalysisService(
-                builder, new ObjectMapper(), "test-key", "gemini-2.5-flash");
+                builder, new ObjectMapper(), "test-key", "gemini-3.5-flash-lite");
 
         ResumeAnalysisException exception = assertThrows(ResumeAnalysisException.class,
                 () -> service.analyze("resume text", ""));
@@ -75,13 +75,13 @@ class GeminiResumeAnalysisServiceTests {
     void explainsGeminiServiceUnavailableWithoutMisdiagnosingTheApiKey() {
         RestClient.Builder builder = RestClient.builder();
         MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
-        server.expect(requestTo("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"))
-        		.andRespond(withStatus(HttpStatus.SERVICE_UNAVAILABLE));
+        server.expect(requestTo("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"))
+                .andRespond(withStatus(HttpStatus.SERVICE_UNAVAILABLE));
         GeminiResumeAnalysisService service = new GeminiResumeAnalysisService(
-        		builder, new ObjectMapper(), "test-key", "gemini-2.5-flash");
+                builder, new ObjectMapper(), "test-key", "gemini-3.5-flash-lite");
 
         ResumeAnalysisException exception = assertThrows(ResumeAnalysisException.class,
-        		() -> service.analyze("resume text", ""));
+                () -> service.analyze("resume text", ""));
 
         assertEquals(HttpStatus.BAD_GATEWAY, exception.getStatus());
         assertEquals("Gemini is temporarily unavailable. Please try again in a few minutes.",

@@ -378,7 +378,10 @@ function AuthPage({onLogin, initialResetToken}) {
                                 <>Remembered it? <button onClick={() => changeMode("login")}>Back to sign in</button></>}</p>
                         <p className="auth-legal">By continuing, you agree to use HireLens responsibly and only upload documents you’re authorized to share.</p>
                     </div>
-                    <div className="auth-footer"><span className="footer-mark"><HireLensBrand/></span> Practical feedback. A more confident next step.</div>
+                    <div className="auth-footer">
+                        <div><span className="footer-mark"><HireLensBrand/></span> Practical feedback. A more confident next step.</div>
+                        <small className="auth-credit">Created by Onkar Dhumal</small>
+                    </div>
                 </section>
             </main>
         </div>

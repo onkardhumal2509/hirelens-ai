@@ -29,7 +29,7 @@ public class GeminiResumeAnalysisService {
 			RestClient.Builder restClientBuilder,
 			ObjectMapper objectMapper,
 			@Value("${hirelens.gemini.api-key:}") String apiKey,
-			@Value("${hirelens.gemini.model:gemini-2.5-flash}") String model) {
+			@Value("${hirelens.gemini.model:gemini-3.5-flash-lite}") String model) {
 		this.restClient = restClientBuilder.baseUrl("https://generativelanguage.googleapis.com").build();
 		this.objectMapper = objectMapper;
 		this.apiKey = apiKey;
